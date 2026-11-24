@@ -69,9 +69,7 @@ function getSupabase() {
 
 type Props = { params: Promise<{ slug: string }> }
 
-// Cache at CDN edge — revalidate in background every hour.
-// Supabase outages during revalidation serve the last cached version.
-export const revalidate = 3600
+export const dynamic = 'force-dynamic'
 export const dynamicParams = true
 
 export async function generateStaticParams() {
