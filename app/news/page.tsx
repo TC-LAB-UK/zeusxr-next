@@ -27,7 +27,9 @@ const CUSTOM_THUMBS: Record<string, { bg: string; label: React.ReactNode }> = {
 }
 
 export default async function NewsPage() {
-  const articles = await getArticles()
+  const allArticles = await getArticles()
+  // Hub/guide articles use the 'Industry Insight' tag — keep them off the news feed
+  const articles = allArticles.filter(a => !a.tags?.includes('Industry Insight'))
 
   return (
     <>
