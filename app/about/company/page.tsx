@@ -9,16 +9,6 @@ const SUPABASE_URL = 'https://gmpqytfjcmgmrhqocdyk.supabase.co/rest/v1/leads'
 const SUPABASE_KEY = 'sb_publishable_p5xmlGJewiHl-jaXU_QNxw_qUZqHijA'
 const ORG_ID = '8129f148-b92e-4fb4-a458-b0c941d6b42f'
 
-const team = [
-  { name: 'Lee Todd', role: 'Managing Director', photo: '/media/lee-todd.jpg', pos: 'center 20%' },
-  { name: 'Adam Turner', role: 'Sales Manager', photo: '/media/about/todds-1.jpg', pos: 'center' },
-  { name: 'Jenny Lee', role: 'Sales Coordinator', photo: '/media/jenny-headshot.jpg', pos: 'center top' },
-  { name: 'Sarah Griffin', role: 'Receptionist', photo: '/media/about/todds-2.jpg', pos: 'center' },
-  { name: 'Dave Ayling', role: 'Purchasing Manager', photo: '/media/about/todds-3.jpg', pos: 'center' },
-  { name: 'Jason Nicholas', role: 'Factory Manager', photo: '/media/about/todds-4.jpg', pos: 'center' },
-  { name: 'Babatunde Ayoade', role: 'Health & Safety Manager', photo: '/media/tunde-headshot.jpg', pos: 'center top' },
-  { name: 'Bonnie & Bell', role: 'Honorary Board Members', photo: '/media/about/todds-5.jpg', pos: 'center' },
-]
 
 const bentoPhotos = [
   '/media/about/heritage-1.jpg',
@@ -242,27 +232,6 @@ export default function CompanyPage() {
               <h3 className="val-title">Sustainable Innovation</h3>
               <p className="val-desc">We develop solutions that reduce environmental impact — from all-electric systems to AI-optimised spray paths that cut waste at every pass.</p>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* TEAM */}
-      <section className="sec sec-dark">
-        <div className="w-1300">
-          <div className="tc rv">
-            <span className="s-lbl">Our Team</span>
-            <h2 className="s-h2">The people behind the engineering.</h2>
-          </div>
-          <div className="team-grid">
-            {team.map((m, i) => (
-              <div key={m.name} className={`team-card rv${i > 0 ? ` d${i % 4}` : ''}`}>
-                <div className="team-photo" style={{ backgroundImage: `url(${m.photo})`, backgroundPosition: m.pos }} />
-                <div className="team-body">
-                  <div className="team-name">{m.name}</div>
-                  <div className="team-role">{m.role}</div>
-                </div>
-              </div>
-            ))}
           </div>
         </div>
       </section>
