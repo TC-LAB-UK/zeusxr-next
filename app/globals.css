@@ -1498,6 +1498,11 @@ html.rv-ready .rv.in { opacity: 1; transform: translateY(0); }
 .art-link { color: var(--green); text-decoration: none; font-weight: 400; border-bottom: 1px solid transparent; transition: border-color .2s; }
 .art-link:hover { border-bottom-color: var(--green); }
 .art-h2 { font-size: clamp(20px,2vw,28px); font-weight: 700; letter-spacing: -.03em; color: var(--t1); margin: 48px 0 16px; }
+.art-h3 { font-size: clamp(16px,1.5vw,19px); font-weight: 600; letter-spacing: -.02em; color: var(--t1); margin: 32px 0 8px; }
+.art-list { font-size: 16px; font-weight: 300; line-height: 1.85; color: var(--t2); margin: 0 0 24px; padding-left: 22px; }
+.art-list li { margin-bottom: 10px; padding-left: 4px; }
+.art-list li strong { color: var(--t1); font-weight: 500; }
+.art-list li::marker { color: var(--green); }
 .art-quote { margin: 56px 0; padding: 40px 48px; background: var(--s1); border-left: 3px solid var(--green); border-radius: 0 var(--r-xl) var(--r-xl) 0; }
 .art-quote-text { font-size: clamp(18px,2vw,24px); font-weight: 400; font-style: italic; line-height: 1.5; color: var(--t1); margin-bottom: 16px; }
 .art-quote-attr { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--t3); }
