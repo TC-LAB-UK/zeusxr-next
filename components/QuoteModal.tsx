@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { trackLead, trackQuoteOpen } from '@/lib/analytics'
 import { getLeadAttribution, withSourceNote } from '@/lib/attribution'
+import { formLooksLikeVendorPitch } from '@/components/FormGuard'
 
 const SUPABASE_URL = 'https://gmpqytfjcmgmrhqocdyk.supabase.co'
 const SUPABASE_ANON_KEY = 'sb_publishable_p5xmlGJewiHl-jaXU_QNxw_qUZqHijA'
@@ -56,6 +57,7 @@ export default function QuoteModal() {
     const probe = new FormData(formRef.current!)
     if (probe.get('_hp')) { setSent(true); return }                         // honeypot
     if (Date.now() - openedAtRef.current < 3000) { setSent(true); return }  // too fast to be human
+    if (formLooksLikeVendorPitch(formRef.current)) { setSent(true); return } // agency / vendor pitch
 
     setSubmitting(true)
 

@@ -3,6 +3,7 @@
 import { useRef, useState } from 'react'
 import { trackLead } from '@/lib/analytics'
 import { getLeadAttribution, withSourceNote } from '@/lib/attribution'
+import { formLooksLikeVendorPitch } from '@/components/FormGuard'
 
 const SUPABASE_URL = 'https://gmpqytfjcmgmrhqocdyk.supabase.co'
 const SUPABASE_ANON_KEY = 'sb_publishable_p5xmlGJewiHl-jaXU_QNxw_qUZqHijA'
@@ -23,6 +24,7 @@ export default function ContactForm() {
     const probe = new FormData(form)
     if (probe.get('_hp')) { setStatus('success'); return }
     if (Date.now() - mountedAtRef.current < 3000) { setStatus('success'); return }
+    if (formLooksLikeVendorPitch(form)) { setStatus('success'); return }      // agency / vendor pitch
 
     setStatus('sending')
 

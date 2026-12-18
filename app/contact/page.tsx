@@ -3,6 +3,7 @@
 import { useRef, useState, useEffect } from 'react'
 import { trackLead } from '@/lib/analytics'
 import { getLeadAttribution, withSourceNote } from '@/lib/attribution'
+import { formLooksLikeVendorPitch } from '@/components/FormGuard'
 
 const SUPABASE_URL = 'https://gmpqytfjcmgmrhqocdyk.supabase.co/rest/v1/leads'
 const SUPABASE_KEY = 'sb_publishable_p5xmlGJewiHl-jaXU_QNxw_qUZqHijA'
@@ -34,6 +35,9 @@ export default function ContactPage() {
 
     // Timing: bots submit instantly — require at least 3s
     if (Date.now() - loadTimeRef.current < 3000) { setSent(true); return }
+
+    // Vendor pitch: agencies selling marketing / web / lead-gen. Silent success.
+    if (formLooksLikeVendorPitch(formRef.current)) { setSent(true); return }
 
     setSending(true)
     const attribution = getLeadAttribution()
